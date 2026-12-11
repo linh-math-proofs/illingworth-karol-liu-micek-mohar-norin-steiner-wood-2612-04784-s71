@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Tightness of Iterated Treewidth and Pathwidth for All Odd Widths w ≥ 3"
+  description: "Illingworth, Karol, Liu, Micek, Mohar, Norin, Steiner, and Wood (arXiv:2612.04784v1, Lemma 7.2) proved that every finite simple graph G satisfies itw*(G) ≤ ⌊(tw(G) + 3)/2⌋ and ipw*(G) ≤ ⌊(pw(G) + 3)/2⌋. Both bounds are tight for every even width via K_2,...,2 and fail at width 1, leaving open in Section 7.1 whether either bound is tight for any odd width w ≥ 3. We resolve both questions affirmatively for every odd w ≥ 3 by constructing an explicit Z_2-symmetric, K_4-free, 3-colourable 20-vertex graph G_20 (46 edges) with tw(G_20) = pw(G_20) = 3 and itw*(G_20) = ipw*(G_20) = 3, built by cross-coupling two overlapping copies of an 11-vertex pentagon-twin diode D_11. Joining G_20 with K_2,...,2 attains exact width w and exact depth (w + 3)/2 for every odd w ≥ 3."
+  authors:
+    - "Linh V. H. Le"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Linh V. H. Le"
+
+classification:
+  arxiv: ["math.CO", "cs.DM"]
+  msc2020: ["05C75", "05C83"]
+
+sources:
+  - title: "Tightness of Iterated Treewidth and Pathwidth for All Odd Widths w ≥ 3"
+    authors:
+      - "Linh V. H. Le"
+    id: "url:https://github.com/linh-math-proofs/illingworth-karol-liu-micek-mohar-norin-steiner-wood-2612-04784-s71"
+    type: "original-proof"
+    location: "https://github.com/linh-math-proofs/illingworth-karol-liu-micek-mohar-norin-steiner-wood-2612-04784-s71/blob/main/RESEARCH_NOTE.pdf"
+    relationship: "other"
+    note: "Accompanying self-contained mathematical note RESEARCH_NOTE.pdf at repository root."
+    license: "Apache-2.0"
+  - title: "Iterated Treewidth"
+    authors:
+      - "Freddie Illingworth"
+      - "Nikolai Karol"
+      - "Chun-Hung Liu"
+      - "Piotr Micek"
+      - "Bojan Mohar"
+      - "Sergey Norin"
+      - "Raphael Steiner"
+      - "David R. Wood"
+    id: "arxiv:2612.04784"
+    type: "paper"
+    location: "https://arxiv.org/abs/2612.04784"
+    relationship: "background"
+    note: "Section 7.1 (after Lemma 7.2, p. 38) and Table 1 (p. 6) of arXiv:2612.04784v1"
+    license: "unknown"
+
+related_formalizations: []
+
+status:
+  scope: "Proves OddTreewidthIteratedTreewidthTight (answer = true): there exist odd w ≥ 3 and a finite simple graph G on Fin n with exact treewidth tw(G) = w and exact starred iterated treewidth itw*(G) = (w + 3)/2, witnessed at w = 3 by the explicit 22-vertex graph G22."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini (Google DeepMind)"
+        - "Claude (Anthropic)"
+      framework: "AI-assisted theorem proving and Lean 4 formalization"
+      tool_setup: "AI-assisted proof search, computational verification, and Lean 4 formalization verified with lake build, leanchecker, and Comparator."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "Linux workstation"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: "Proof search, Lean formalization, and prose drafting assisted by Gemini 4 Neon; verified with lake build, leanchecker, and Comparator using only standard axioms."
+
+fidelity:
+  divergences: "The formal target OddTreewidthIteratedTreewidthTight directly resolves the exact existential odd-treewidth / itw* question of Section 7.1 at w = 3 using the 22-vertex, 50-edge disjoint-diode witness G22 (two disjoint copies of the 11-vertex pentagon-twin diode D_11 joined by the 4-cycle bridge (u_1, u_2, w_1, w_2)), verified via a 17-bag width-3 path-decomposition and the same diode-forcing argument. The companion Research Note presents the streamlined 20-vertex, 46-edge overlapping-diode witness G_20 (identifying each diode's wing twin a_{2,i} with the opposite base vertex u_{3-i}) and adds Corollary 2 lifting w = 3 to all odd widths w = 2r + 3 ≥ 3 and pathwidth ipw* via Lemmas 3.2 and 5.1 of arXiv:2612.04784v1."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Linh V. H. Le"
+  notes: "Audited against the source problem statement and checked by Comparator."
+
+alignment:
+  namespace: "IKLMMNSW2612S71"
+  statements:
+    - source: "Tightness of Iterated Treewidth and Pathwidth for All Odd Widths w ≥ 3"
+      lean: "IKLMMNSW2612S71.main_target"
+      module: "Challenge"
+      status: "proved"
+      note: "Mechanically checked in Lean 4 via Comparator."
+
+acknowledgements: "Built on Lean 4 and Mathlib."
