@@ -1,0 +1,70 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[hidelinks,
+  pdftitle={Overview: Tightness of Iterated Treewidth and Pathwidth for All Odd Widths at Least 3},
+  pdfauthor={Linh V. H. Le}
+]{hyperref}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+\DeclareMathOperator{\tw}{tw}
+\DeclareMathOperator{\pw}{pw}
+\newcommand{\itw}{\operatorname{itw}^{\ast}}
+\newcommand{\ipw}{\operatorname{ipw}^{\ast}}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries Tightness of Iterated Treewidth and Pathwidth\\for All Odd Widths $w \ge 3$}\\[6pt]
+  {\normalsize Research Overview \quad$\cdot$\quad Linh V. H. Le \quad$\cdot$\quad \texttt{vhlinhle@gmail.com}}
+\end{center}
+
+\hrule
+\medskip
+
+\textbf{Result.}
+In \emph{Iterated Treewidth} (\texttt{arXiv:2612.04784v1}, Lemma~7.2), Illingworth, Karol, Liu, Micek, Mohar, Norin, Steiner, and Wood proved that the starred iterated treewidth $\itw(G)$ and pathwidth $\ipw(G)$ (recursive tree- and path-decomposition depth to cliques) satisfy
+\[
+  \itw(G) \le \left\lfloor \frac{\tw(G) + 3}{2} \right\rfloor
+  \qquad\text{and}\qquad
+  \ipw(G) \le \left\lfloor \frac{\pw(G) + 3}{2} \right\rfloor.
+\]
+We resolve both odd-width open questions of Section~7.1 affirmatively for every odd $w = 2r + 3 \ge 3$ ($r \ge 0$): joining an explicit $20$-vertex graph $G_{20}$ with the complete $r$-partite graph $K_{2,\dots,2}$ ($r$ parts of size $2$, on $2r$ vertices) yields $G^{(w)} = G_{20} + K_{2,\dots,2}$ on $w + 17$ vertices with
+\[
+  \tw(G^{(w)}) = \pw(G^{(w)}) = w
+  \qquad\text{and}\qquad
+  \itw(G^{(w)}) = \ipw(G^{(w)}) = \frac{w + 3}{2}.
+\]
+Combined with the even-width $K_{2,\dots,2}$ family and the failure at width~$1$, both Lemma~7.2 bounds are sharp for every integer width $w \ge 0$ except $w = 1$.
+
+\textbf{Where prior examples stopped.}
+Complete multipartite candidates $K_{2,\dots,2,1}$ stall at $\frac{1}{2}(w + 1)$ because adding a dominant vertex raises width by $1$ without raising depth. At width~$3$, bags have size at most $4$ and $C_4$ is the unique non-chordal $4$-vertex graph; reaching $\itw = 3$ at $\tw = 3$ therefore requires blocking not merely width-$3$ decompositions, but \emph{every} tree-decomposition into chordal bags of arbitrary size—demanding a global obstruction beyond isolated $4$-cycles.
+
+\textbf{Key mechanism: pentagon-twin diodes.}
+Via Gavril's subtree-intersection characterization and the Helly property for subtrees, depth at most~$2$ corresponds to a chordal supergraph $H \supseteq G$ whose cliques induce chordal subgraphs of $G$. Every induced $4$-cycle forces an exclusive-or parity between its diagonals in $H$, so attaching non-adjacent degree-$3$ twins equates two non-edges in $E(H)$. Wiring three twin pairs around an induced $5$-cycle produces an $11$-vertex diode $D_{11}$ whose designated non-edge $uw$ cannot be omitted without leaving an unchorded $4$- or $5$-cycle in $H$. Overlapping two copies of $D_{11}$ so each base vertex $u_i$ serves as a wing twin for the partner yields a $3$-colourable, $\mathbb{Z}_2$-symmetric $20$-vertex graph $G_{20}$ ($46$ edges): it admits a smooth $17$-bag path-decomposition of width~$3$, yet forces both diagonals of a central $4$-cycle into $H$. Joining $G_{20}$ with $K_{2,\dots,2}$ lifts the witness to all odd widths $w \ge 3$.
+
+\begin{center}
+\begin{tikzpicture}[
+  box/.style={draw,rounded corners=3pt,fill=gray!7,inner sep=4pt,align=center,font=\footnotesize},
+  arr/.style={-{Stealth[length=4.5pt]},thick}
+]
+  \node[box] (b1) {\textbf{Chordal completion $H$}\\[-1pt]$C_4$ diagonal XOR};
+  \node[box,right=7pt of b1] (b2) {\textbf{Diode $D_{11}$ ($11$v, $23$e)}\\[-1pt]$3$ twin pairs $+ C_5 \Rightarrow uw \in E(H)$};
+  \node[box,right=7pt of b2] (b3) {\textbf{Witness $G_{20}$ ($20$v, $46$e)}\\[-1pt]$\pw = 3$, central $C_4$ clash};
+  \node[box,right=7pt of b3] (b4) {\textbf{$G^{(w)} = G_{20} + K_{2,\dots,2}$}\\[-1pt]all odd $w \ge 3$};
+  \draw[arr] (b1)--(b2);
+  \draw[arr] (b2)--(b3);
+  \draw[arr] (b3)--(b4);
+\end{tikzpicture}
+\end{center}
+
+\textbf{Verification scope.}
+The proof in the companion Research Note is elementary and self-contained, resting only on Gavril's theorem, subtree Helly, and Lemmas~3.2, 5.1, and~7.2 of \texttt{arXiv:2612.04784v1}. An archived Lean formalization (\url{https://doi.org/10.5281/zenodo.24918284}) verifies the odd-treewidth tightness theorem ($\tw = \itw = 3$, standard axioms only) via a $22$-vertex disjoint-diode variant, while the $20$-vertex overlap $G_{20}$, the companion pathwidth bounds ($\pw/\ipw$), and the lift to all odd widths $w \ge 5$ are proved analytically in the Research Note. Palomar Registry: \href{https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000241&version=1}{\texttt{PALOMAR-2026-12-19-000241}}.
+
+\end{document}

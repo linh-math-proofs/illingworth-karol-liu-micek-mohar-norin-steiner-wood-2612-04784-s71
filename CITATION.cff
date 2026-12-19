@@ -10,12 +10,15 @@ authors:
 abstract: "Illingworth, Karol, Liu, Micek, Mohar, Norin, Steiner, and Wood (arXiv:2612.04784v1, Lemma 7.2) proved that every finite simple graph G satisfies itw*(G) ≤ ⌊(tw(G) + 3)/2⌋ and ipw*(G) ≤ ⌊(pw(G) + 3)/2⌋. Both bounds are tight for every even width via K_2,...,2 and fail at width 1, leaving open in Section 7.1 whether either bound is tight for any odd width w ≥ 3. We resolve both questions affirmatively for every odd w ≥ 3 by constructing an explicit Z_2-symmetric, K_4-free, 3-colourable 20-vertex graph G_20 (46 edges) with tw(G_20) = pw(G_20) = 3 and itw*(G_20) = ipw*(G_20) = 3, built by cross-coupling two overlapping copies of an 11-vertex pentagon-twin diode D_11. Joining G_20 with K_2,...,2 attains exact width w and exact depth (w + 3)/2 for every odd w ≥ 3."
 license: "Apache-2.0"
 repository-code: "https://github.com/linh-math-proofs/illingworth-karol-liu-micek-mohar-norin-steiner-wood-2612-04784-s71"
-date-released: "2026-12-11"
-doi: "10.5281/zenodo.24918284"
+date-released: "2026-12-19"
+doi: "10.5281/zenodo.24918283"
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.24918284"
+    value: "10.5281/zenodo.24918283"
     description: "Zenodo Concept DOI (always resolves to the latest version)"
+  - type: url
+    value: "https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000241&version=1"
+    description: "Palomar Registry of Lean-verified mathematics (PALOMAR-2026-12-19-000241)"
 keywords:
   - "mathematics"
   - "Lean 4"

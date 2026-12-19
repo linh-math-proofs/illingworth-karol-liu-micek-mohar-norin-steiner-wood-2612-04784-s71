@@ -1,9 +1,18 @@
 # Tightness of Iterated Treewidth and Pathwidth for All Odd Widths w ≥ 3
 
+[![Palomar Verified (PALOMAR-2026-12-19-000241)](https://img.shields.io/badge/Palomar-Verified-2ea44f)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000241&version=1) [![Palomar Mechanical Preflight](https://github.com/linh-math-proofs/illingworth-karol-liu-micek-mohar-norin-steiner-wood-2612-04784-s71/actions/workflows/palomar-preflight.yml/badge.svg)](https://github.com/linh-math-proofs/illingworth-karol-liu-micek-mohar-norin-steiner-wood-2612-04784-s71/actions/workflows/palomar-preflight.yml)
+
 **Author:** Linh V. H. Le (ORCID: [0009-0009-4743-5806](https://orcid.org/0009-0009-4743-5806))  
-**Zenodo Archive (Concept DOI):** [https://doi.org/10.5281/zenodo.24918284](https://doi.org/10.5281/zenodo.24918284)  
+**Palomar Registry (Lean-verified):** [PALOMAR-2026-12-19-000241](https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000241&version=1)  
+**Zenodo Archive (Concept DOI):** [https://doi.org/10.5281/zenodo.24918283](https://doi.org/10.5281/zenodo.24918283)  
 **Source Problem:** [arXiv:2612.04784](https://arxiv.org/abs/2612.04784)  
-**Read:** [Overview](OVERVIEW.pdf) · [Research Note](RESEARCH_NOTE.pdf) · [Review Guide](REVIEW_GUIDE.md)
+**Read:** [Overview](OVERVIEW.pdf) · [Research Note](RESEARCH_NOTE.pdf) · [Review Guide](REVIEW_GUIDE.md) · [Palomar Registry](https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000241&version=1)
+
+## Quick Idea (Overview)
+
+[![Research Overview](OVERVIEW.png)](OVERVIEW.pdf)
+
+**Download:** [Overview PDF](https://github.com/linh-math-proofs/illingworth-karol-liu-micek-mohar-norin-steiner-wood-2612-04784-s71/raw/main/OVERVIEW.pdf) · [Research Note PDF](https://github.com/linh-math-proofs/illingworth-karol-liu-micek-mohar-norin-steiner-wood-2612-04784-s71/raw/main/RESEARCH_NOTE.pdf) · [Preview PDFs on Zenodo](https://doi.org/10.5281/zenodo.24918283)
 
 Illingworth, Karol, Liu, Micek, Mohar, Norin, Steiner, and Wood (arXiv:2612.04784v1, Lemma 7.2) proved that every finite simple graph G satisfies itw*(G) ≤ ⌊(tw(G) + 3)/2⌋ and ipw*(G) ≤ ⌊(pw(G) + 3)/2⌋. Both bounds are tight for every even width via K_{2,...,2} and fail at width 1, leaving open in Section 7.1 whether either bound is tight for any odd width w ≥ 3. We resolve both questions affirmatively for every odd w ≥ 3 by constructing an explicit Z_2-symmetric, K_4-free, 3-colourable 20-vertex graph G_20 (46 edges) with tw(G_20) = pw(G_20) = 3 and itw*(G_20) = ipw*(G_20) = 3, built by cross-coupling two overlapping copies of an 11-vertex pentagon-twin diode D_11. Joining G_20 with K_{2,...,2} attains exact width w and exact depth (w + 3)/2 for every odd w ≥ 3.
 
@@ -44,6 +53,7 @@ See [`REVIEW_GUIDE.md`](REVIEW_GUIDE.md) for the verbatim specification, module 
 
 | check | result |
 |---|---|
+| Palomar Registry | VERIFIED — independently re-checked and registered as [`PALOMAR-2026-12-19-000241`](https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000241&version=1). |
 | Lean kernel & Comparator | PASS — verified with `lake build`, `leanchecker`, and `lake comparator --paranoid` (`0` `sorry` in proof modules; axioms: `propext`, `Quot.sound`, `Classical.choice`). |
 | Static anti-cheating scan | PASS (`files=5 violations=0`) — comment-stripped scan for `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `extern`, `unsafe`, `opaque`, `partial def`, and metaprogramming (`Challenge.lean` target stubs exempt from `sorry` only). |
 | Frozen specification digests | `Challenge.lean` `f9f39363a65affe4…`, `Defs.lean` `a5d147f8e7a362bc…` (full SHA-256 in [`REVIEW_GUIDE.md`](REVIEW_GUIDE.md)). |
@@ -72,7 +82,7 @@ python3 scripts/verify_alt.py
 
 | path | what |
 |---|---|
-| [`OVERVIEW.pdf`](OVERVIEW.pdf) | Short standalone Overview of the result, obstruction, and proof mechanism |
+| [`OVERVIEW.pdf`](OVERVIEW.pdf) / [`OVERVIEW.tex`](OVERVIEW.tex) | Short standalone Overview of the result, obstruction, and proof mechanism |
 | [`RESEARCH_NOTE.pdf`](RESEARCH_NOTE.pdf) / [`RESEARCH_NOTE.tex`](RESEARCH_NOTE.tex) | Complete self-contained Research Note (PDF and LaTeX source) |
 | [`Challenge.lean`](Challenge.lean) | **Trusted specification** (standalone problem definitions, sanity anchors, and target theorem) |
 | [`Defs.lean`](Defs.lean) | Shared definitions imported by proof modules (matching the definitions in `Challenge.lean`) |
@@ -111,7 +121,7 @@ Citation metadata is also provided in [`CITATION.cff`](CITATION.cff):
   author       = {Linh V. H. Le},
   title        = {Tightness of Iterated Treewidth and Pathwidth for All Odd Widths w ≥ 3},
   year         = {2026},
-  doi          = {10.5281/zenodo.24918284},
-  url          = {https://doi.org/10.5281/zenodo.24918284}
+  doi          = {10.5281/zenodo.24918283},
+  url          = {https://doi.org/10.5281/zenodo.24918283}
 }
 ```
